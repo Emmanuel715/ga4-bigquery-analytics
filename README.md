@@ -4,47 +4,82 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
 ![GA4](https://img.shields.io/badge/Google%20Analytics%204-Data-orange)
 
-## Project Overview
+End-to-end ecommerce analytics project using Google Analytics 4 event data, BigQuery SQL and Power BI.
 
-This project analyzes Google Analytics 4 ecommerce data to understand user behavior, purchasing patterns, product performance, and marketing channel effectiveness.
+The project analyzes **4.3M+ GA4 events** to understand customer behavior, revenue drivers, product performance and acquisition channel effectiveness.
 
-The goal of the project is to transform raw GA4 event data into actionable business insights using SQL in BigQuery and interactive dashboards in Power BI.
-
-The analysis focuses on answering key business questions:
-
-* How does ecommerce performance change over time?
-* Which products generate the most revenue?
-* What is the difference between one-time and returning customers?
-* Which marketing channels bring the most valuable customers?
-* Which countries and audiences contribute the most revenue?
-
-![Executive Overview](images/overview.png)
+The goal of the project is to transform raw event-level data into analytical tables, business metrics and interactive dashboards that support ecommerce decision-making.
 
 ---
 
-## Data Source
+# Dashboard Preview
+
+![Executive Overview](images/overview.png)
+
+The Power BI dashboard contains four analytical pages:
+
+- Executive Overview
+- Customer & Funnel Analysis
+- Product Performance
+- Acquisition & Audience
+
+---
+
+# Business Questions
+
+This project answers key ecommerce analytics questions:
+
+- How does ecommerce performance change over time?
+- Which products generate the most revenue?
+- What is the difference between one-time and returning customers?
+- Which marketing channels bring the most valuable customers?
+- Which countries and audiences contribute the most revenue?
+- How can ecommerce performance be improved based on customer and acquisition insights?
+
+---
+
+# Data Source
 
 The project uses the public Google Analytics 4 ecommerce dataset:
 
 `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
 
-The dataset contains anonymized Google Merchandise Store events collected from November 2020 to January 2021.
+The dataset contains anonymized Google Merchandise Store events collected from:
 
-The data follows the GA4 event-based model and includes:
+**November 2020 — January 2021**
 
-* user activity events;
-* traffic acquisition information;
-* ecommerce purchase data;
-* product-level details;
-* device and geographic information.
+Dataset characteristics:
+
+- **4.3M+ events analyzed**
+- **~270K unique users**
+- GA4 event-based data model
+- Ecommerce purchase data
+- Traffic acquisition information
+- Product-level details
+- Device and geographic information
 
 ---
 
-## Tools & Technologies
+# Tools & Technologies
 
-* **BigQuery SQL** — data exploration, cleaning, transformation, and analytical tables
-* **Power BI** — dashboard development and visualization
-* **GitHub** — project documentation and version control
+- **BigQuery SQL** — data exploration, transformation, validation and analytical tables
+- **Power BI** — dashboard development and visualization
+- **GitHub** — documentation and version control
+
+---
+
+# SQL Analysis
+
+The project includes SQL analysis covering:
+
+- GA4 event structure exploration;
+- nested field extraction;
+- data quality validation;
+- ecommerce KPI calculation;
+- customer segmentation;
+- product performance analysis;
+- marketing channel analysis;
+- analytical table creation for Power BI.
 
 ---
 
@@ -54,61 +89,59 @@ The data follows the GA4 event-based model and includes:
 
 The first stage focused on understanding the GA4 event structure.
 
-Performed analysis of:
+Analyzed:
 
-* available event types;
-* date range;
-* users and sessions;
-* device categories;
-* geographic distribution;
-* traffic sources.
+- available event types;
+- date range;
+- users and sessions;
+- device categories;
+- geographic distribution;
+- traffic sources.
 
 Key findings:
 
-* Total events: ~4.3M
-* Unique users: ~270K
-* Analysis period: November 2020 — January 2021
-* Most common events:
-
-  * `page_view`
-  * `user_engagement`
+- Total events: ~4.3M
+- Unique users: ~270K
+- Most common events:
+  - `page_view`
+  - `user_engagement`
 
 ---
 
 ## 2. Data Quality Analysis
 
-Before building business metrics, data quality checks were performed.
+Before calculating business metrics, data quality checks were performed.
 
 Validated:
 
-* missing revenue values;
-* missing product prices;
-* transaction identifiers;
-* purchase event consistency;
-* availability of ecommerce attributes.
+- missing revenue values;
+- missing product prices;
+- transaction identifiers;
+- purchase event consistency;
+- availability of ecommerce attributes.
 
-This step helped identify potential limitations of GA4 event-level data.
+This step helped identify limitations of event-level GA4 data.
 
 ---
 
-## 3. Business Metrics Analysis
+## 3. Ecommerce Metrics Analysis
 
 Created core ecommerce metrics:
 
-* total revenue;
-* transactions;
-* average order value;
-* revenue by month;
-* revenue by country;
-* channel performance.
+- total revenue;
+- transactions;
+- average order value;
+- revenue trends;
+- country performance;
+- channel performance.
 
 Key metrics:
 
-| Metric              |    Value |
-| ------------------- | -------: |
-| Total Revenue       | ~$360.8K |
-| Transactions        |    ~4.4K |
-| Average Order Value |     ~$81 |
+| Metric | Value |
+|---|---:|
+| Total Revenue | ~$360.8K |
+| Transactions | ~4.4K |
+| Average Order Value | ~$81 |
 
 ---
 
@@ -116,34 +149,52 @@ Key metrics:
 
 Analyzed product-level performance:
 
-* revenue contribution;
-* purchased items;
-* top-performing products.
+- revenue contribution;
+- purchased items;
+- top-performing products.
 
-Questions answered:
+Business questions:
 
-* Which products generate the most revenue?
-* Which items drive ecommerce performance?
+- Which products generate the most revenue?
+- Which items drive ecommerce performance?
 
 ---
 
 ## 5. Customer Analysis
 
-Analyzed customer behavior and customer value.
+Compared customer behavior between:
 
-Compared:
-
-* one-time customers;
-* returning customers.
+- one-time customers;
+- returning customers.
 
 Key insight:
 
-Returning customers generated significantly higher average order value.
+Returning customers represent a smaller audience segment but generate significantly higher average order value.
 
-| Customer Type | Customers | Revenue |   AOV |
-| ------------- | --------: | ------: | ----: |
-| One-time      |     ~3.9K |  ~$272K |  ~$76 |
-| Returning     |      ~500 |   ~$88K | ~$189 |
+| Customer Type | Customers | Revenue | AOV |
+|---|---:|---:|---:|
+| One-time | ~3.9K | ~$272K | ~$76 |
+| Returning | ~500 | ~$88K | ~$189 |
+
+---
+
+# Key Insights
+
+## Customer Value
+
+Returning customers generate higher-value purchases compared to one-time customers, highlighting the importance of retention strategies.
+
+## Marketing Channels
+
+Organic search is one of the strongest revenue-driving channels, showing the importance of effective acquisition strategies.
+
+## Audience Geography
+
+Revenue distribution varies significantly across countries. Smaller audiences require careful interpretation because high revenue per user may be influenced by low sample sizes.
+
+## Device Usage
+
+Desktop users represent the largest audience segment, while mobile users remain an important audience for ecommerce optimization.
 
 ---
 
@@ -151,17 +202,15 @@ Returning customers generated significantly higher average order value.
 
 The final dashboard contains four analytical pages.
 
-[Download Power BI Dashboard](power_bi/GA4_Ecommerce_Dashboard.pbix)
-
 ## 1. Executive Overview
 
-Provides a high-level business summary:
+Includes:
 
-* Total Revenue
-* Transactions
-* Average Order Value
-* Revenue trend
-* Top products
+- Total Revenue
+- Transactions
+- Average Order Value
+- Revenue trend
+- Top products
 
 ![Executive Overview](images/overview.png)
 
@@ -169,11 +218,11 @@ Provides a high-level business summary:
 
 ## 2. Customer & Funnel Analysis
 
-Focuses on customer behavior:
+Focuses on:
 
-* customer segmentation;
-* returning vs one-time customers;
-* purchasing patterns.
+- customer segmentation;
+- returning vs one-time customers;
+- purchasing patterns.
 
 ![Customer Analysis](images/customer_and_funnel_analysis.png)
 
@@ -181,10 +230,10 @@ Focuses on customer behavior:
 
 ## 3. Product Performance
 
-Analyzes product contribution to ecommerce results:
+Analyzes:
 
-* top products by revenue;
-* product performance metrics.
+- top products by revenue;
+- product contribution to ecommerce results.
 
 ![Product Performance](images/product_performance.png)
 
@@ -194,38 +243,18 @@ Analyzes product contribution to ecommerce results:
 
 Analyzes:
 
-* audience geography;
-* marketing channel efficiency;
-* revenue contribution by channel.
+- audience geography;
+- marketing channel efficiency;
+- revenue contribution by channel.
 
 ![Acquisition & Audience](images/acquisition_and_audience.png)
-
----
-
-# Key Insights
-
-### Customer Value
-
-Returning customers represent a smaller audience segment but generate higher-value purchases compared to one-time customers.
-
-### Marketing Channels
-
-Organic search is one of the strongest revenue-driving channels, showing the importance of efficient acquisition sources.
-
-### Audience Geography
-
-Revenue distribution varies significantly across countries. Small audiences should be interpreted carefully because high revenue per user may be influenced by low sample sizes.
-
-### Device Usage
-
-Desktop users represent the largest audience segment, while mobile users remain an important audience for ecommerce optimization.
 
 ---
 
 # Project Structure
 
 ```
-GA4-Ecommerce-Analytics
+ga4-ecommerce-analytics
 │
 ├── README.md
 │
@@ -253,20 +282,30 @@ GA4-Ecommerce-Analytics
 
 ---
 
+# How to Run
+
+1. Open SQL scripts in BigQuery.
+2. Run queries to reproduce analytical tables.
+3. Export analytical tables for Power BI.
+4. Open the Power BI dashboard file.
+
+---
+
 # Conclusion
 
 This project demonstrates an end-to-end analytics workflow:
 
 **Raw GA4 event data → SQL analysis → Analytical tables → Power BI dashboard → Business insights**
 
-The project highlights skills in:
+Skills demonstrated:
 
-* SQL data analysis;
-* working with cloud data warehouses;
-* ecommerce metrics;
-* customer analytics;
-* dashboard development;
-* translating data into business recommendations.
+- SQL analytics;
+- cloud data warehouse usage;
+- ecommerce metrics;
+- customer analytics;
+- product analysis;
+- dashboard development;
+- translating data into business recommendations.
 
 ---
 
