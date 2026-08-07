@@ -1,5 +1,7 @@
 # GA4 Ecommerce Analytics
 
+**BigQuery SQL | Power BI | Ecommerce Analytics**
+
 ## Project Overview
 
 This project analyzes Google Analytics 4 ecommerce data to understand user behavior, purchasing patterns, product performance, and marketing channel effectiveness.
