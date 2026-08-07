@@ -151,6 +151,8 @@ Returning customers generated significantly higher average order value.
 
 The final dashboard contains four analytical pages.
 
+[Download Power BI Dashboard](power_bi/GA4_Ecommerce_Dashboard.pbix)
+
 ## 1. Executive Overview
 
 Provides a high-level business summary:
