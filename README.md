@@ -1,6 +1,8 @@
 # GA4 Ecommerce Analytics
 
-**BigQuery SQL | Power BI | Ecommerce Analytics**
+![BigQuery](https://img.shields.io/badge/BigQuery-SQL-blue)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
+![GA4](https://img.shields.io/badge/Google%20Analytics%204-Data-orange)
 
 ## Project Overview
 
